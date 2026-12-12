@@ -12,11 +12,13 @@
 
 | Ban | Smoke test (make bug N=..) | tb_mul16 (make bug N=.. TB_TOP=tb_mul16) |
 |-----|--------------------------------|------------------------------------------|
-| 1   |                                |                                          |
-| 2   |                                |                                          |
-| 3   |                                |                                          |
-| 4   |                                |                                          |
-| 5   |                                |                                          |
+| 1   | PASS (206/206)             |                                          |
+| 2   | PASS (206/206)             |                                          |
+| 3   | FAIL (93/206 sai)          |                                          |
+| 4   | FAIL (204/206 sai)         |                                          |
+| 5   | PASS (206/206)             |                                          |
+
+- **Smoke test khong bao gio thu nhung tinh huong nao:** Smoke test luon gan cung `resp_ready = 1` (khong bao gio tao ap luc nguoc / backpressure) va chi gui yeu cau moi sau khi phep nhan truoc da hoan tat (`req_valid` khong bao gio bat khi mach dang ban).
 
 ## Ban 1
 
