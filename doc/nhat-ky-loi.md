@@ -2,11 +2,11 @@
 
 ## Loi trong rtl/mul16.sv (buoc 2)
 
-- Smoke test (make sim):
-- tb_mul16 (make sim TB_TOP=tb_mul16), dong LOI dau tien:
-- Tren dang song: phep nhan nao, thoi diem, tin hieu nao khac voi dac ta:
-- Vi sao smoke test khong thay:
-- Dong RTL sai va cach sua:
+- Smoke test (make sim): PASS (206/206 phep nhan dung)
+- tb_mul16 (make sim TB_TOP=tb_mul16), dong LOI dau tien: LOI [t=205000]: p = 0 (0x00000000), mong doi = 143 (0x0000008f)
+- Tren dang song: phep nhan dau tien (13 x 11 = 143), tai thoi diem t = 205 ns khi resp_valid = 1, tin hieu ngo ra p = 0 thay vi 143 do ngo vao b bi doi thanh ~b (0xfff4) sau khi bat tay req_valid && req_ready.
+- Vi sao smoke test khong thay: smoke test giu nguyen gia tri a, b tren bus suot qua trinh nhan cho den khi xong phep tinh.
+- Dong RTL sai va cach sua: dong `if (b[cnt]) acc <= acc + mcand;` trong `rtl/mul16.sv` doc truc tiep ngo vao `b` thay vi thanh ghi dich `mplier`. Sua thanh `if (mplier[0]) acc <= acc + mcand;`.
 
 ## 5 ban RTL cua giang vien
 
